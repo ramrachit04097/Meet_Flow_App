@@ -193,20 +193,56 @@ export const MeetFlowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (tokenRef.current) {
       headers.Authorization = `Bearer ${tokenRef.current}`;
     }
-    const res = await fetch(url, {
-      ...init,
-      credentials: 'include',
-      headers,
-    });
-    const data = await res.json().catch(() => ({}));
-    return { ok: res.ok, status: res.status, data };
+    try {
+      const res = await fetch(url, {
+        ...init,
+        credentials: 'include',
+        headers,
+      });
+      const text = await res.text();
+      let data: Record<string, any> = {};
+      if (text) {
+        try {
+          const parsed = JSON.parse(text);
+          if (parsed && typeof parsed === 'object') {
+            data = parsed;
+          }
+        } catch {
+          data = {};
+        }
+      }
+      if (!res.ok && !data.error) {
+        data = {
+          ...data,
+          error:
+            res.status === 503
+              ? 'Workspace service is temporarily unavailable.'
+              : `Unable to reach workspace service (HTTP ${res.status}).`,
+        };
+      }
+      return { ok: res.ok, status: res.status, data };
+    } catch {
+      return {
+        ok: false,
+        status: 0,
+        data: { error: 'Network error. Please check your connection and try again.' },
+      };
+    }
   }, []);
 
-  const fetchWorkspace = useCallback(async () => {
+  const fetchWorkspace = useCallback(async (): Promise<{
+    ok: boolean;
+    error?: string;
+  }> => {
     const res = await apiFetch('/api/workspace');
     if (res.ok && res.data && res.data.currentUserId) {
-      setState(res.data as MeetFlowState);
+      setState(res.data as unknown as MeetFlowState);
+      return { ok: true };
     }
+    return {
+      ok: false,
+      error: res.data?.error || 'Could not load workspace data.',
+    };
   }, [apiFetch]);
 
   useEffect(() => {
@@ -239,7 +275,14 @@ export const MeetFlowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       return { ok: false, error: res.data?.error || 'Unable to sign in.' };
     }
     tokenRef.current = res.data.token || null;
-    await fetchWorkspace();
+    const ws = await fetchWorkspace();
+    if (!ws.ok) {
+      tokenRef.current = null;
+      return {
+        ok: false,
+        error: ws.error || 'Signed in, but failed to load your workspace.',
+      };
+    }
     setActiveNav('overview');
     setSelectedMeetingId(null);
     return { ok: true, user: res.data.user };
