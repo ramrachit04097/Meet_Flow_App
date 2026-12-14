@@ -16,7 +16,7 @@ import type {
   Transcript,
   User,
   UserRole,
-} from '../src/types.ts';
+} from '../src/types';
 
 const COOKIE_NAME = 'meetflow_session';
 const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
