@@ -1,0 +1,6 @@
+{
+  "name": "MeetFlow",
+  "description": "Turn conversations into action. Enterprise meeting, transcript, AI task analysis, and team task management platform.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
