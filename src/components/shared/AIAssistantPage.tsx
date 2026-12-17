@@ -41,18 +41,18 @@ export const AIAssistantPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-[22px] shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-col h-[calc(100vh-11rem)] min-h-[540px] overflow-hidden">
+    <div className="bg-white rounded-[18px] sm:rounded-[20px] shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3] flex flex-col h-[calc(100dvh-9rem)] min-h-[420px] max-h-[760px] overflow-hidden">
       {/* Header */}
-      <div className="px-6 py-4 border-b border-[#EAE8F3] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F2ECFF] text-[#4B19B8] flex items-center justify-center">
+      <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE8F3] flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-[#F2ECFF] text-[#4B19B8] flex items-center justify-center shrink-0">
             <Bot className="w-5 h-5" />
           </div>
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#21113F]">
+          <div className="min-w-0">
+            <h2 className="font-display text-base sm:text-lg font-bold text-[#21113F] truncate">
               MeetFlow {isManager ? 'Manager' : 'Personal'} AI Assistant
             </h2>
-            <p className="text-xs text-[#6E6A85]">
+            <p className="text-xs text-[#6E6A85] line-clamp-1">
               {isManager
                 ? 'Ask about company employees, tasks, overdue work, meeting summaries, and team productivity.'
                 : 'Ask about your assigned tasks, upcoming deadlines, statuses, and notifications.'}
@@ -64,7 +64,7 @@ export const AIAssistantPage: React.FC = () => {
           <button
             type="button"
             onClick={clearAssistantHistory}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#EAE8F3] hover:bg-[#FEF2F2] hover:text-[#DC2626] text-xs font-semibold text-[#6E6A85] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#EAE8F3] hover:bg-[#FEF2F2] hover:text-[#DC2626] text-xs font-semibold text-[#6E6A85] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Clear Chat</span>

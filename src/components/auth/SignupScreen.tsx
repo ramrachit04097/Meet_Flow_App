@@ -121,34 +121,34 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ onBackToLogin }) => 
   };
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden bg-gradient-to-br from-[#190C33] via-[#241247] to-[#1A0D38] flex items-center justify-center p-4 sm:p-8">
+    <div className="min-h-screen w-full relative overflow-x-hidden bg-gradient-to-br from-[#190C33] via-[#241247] to-[#1A0D38] flex items-center justify-center p-3 sm:p-6">
       <div
-        className="pointer-events-none fixed -top-32 -left-24 w-[480px] h-[480px] rounded-full opacity-25 blur-[120px]"
+        className="pointer-events-none fixed -top-32 -left-24 w-[420px] h-[420px] rounded-full opacity-25 blur-[120px]"
         style={{ background: 'radial-gradient(circle, #20C55E 0%, transparent 70%)' }}
       />
       <div
-        className="pointer-events-none fixed -bottom-32 -right-24 w-[540px] h-[540px] rounded-full opacity-35 blur-[130px]"
+        className="pointer-events-none fixed -bottom-32 -right-24 w-[480px] h-[480px] rounded-full opacity-35 blur-[130px]"
         style={{ background: 'radial-gradient(circle, #6334D5 0%, transparent 70%)' }}
       />
 
-      <div className="relative z-10 w-full max-w-[920px] rounded-[28px] bg-[#33256B]/90 border border-white/10 shadow-[0_30px_90px_rgba(10,4,28,0.65)] p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 px-3 pb-5 pt-1 text-white">
+      <div className="relative z-10 w-full max-w-[880px] rounded-[24px] bg-[#33256B]/90 border border-white/10 shadow-[0_24px_70px_rgba(10,4,28,0.65)] p-3 sm:p-5">
+        <div className="flex items-center justify-between gap-3 px-2 pb-4 pt-1 text-white">
           <MeetFlowLogo size="md" />
           <button
             type="button"
             onClick={() => onBackToLogin()}
-            className="inline-flex items-center gap-2 text-sm font-medium text-indigo-100 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-indigo-100 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Login</span>
           </button>
         </div>
 
-        <div className="bg-white rounded-[22px] p-6 sm:p-9 shadow-[0_12px_36px_rgba(17,8,45,0.22)]">
+        <div className="bg-white rounded-[18px] sm:rounded-[20px] p-5 sm:p-7 lg:p-8 shadow-[0_12px_36px_rgba(17,8,45,0.22)]">
           {mode === 'CHOICE' && (
             <div>
               <div className="text-center max-w-xl mx-auto">
-                <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#21113F]">
+                <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-[#21113F]">
                   Create your MeetFlow account
                 </h1>
               </div>
@@ -347,18 +347,18 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ onBackToLogin }) => 
                   </div>
                 )}
 
-                <div className="pt-2 flex justify-end gap-3">
+                <div className="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => onBackToLogin()}
-                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-[#6E6A85] hover:bg-[#F4F3F9]"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium text-[#6E6A85] hover:bg-[#F4F3F9] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-6 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] disabled:opacity-60 text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] disabled:opacity-60 text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
                   >
                     {submitting ? 'Creating Account...' : 'Create Manager Account'}
                   </button>
@@ -522,18 +522,18 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ onBackToLogin }) => 
                   </div>
                 )}
 
-                <div className="pt-2 flex justify-end gap-3">
+                <div className="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => onBackToLogin()}
-                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-[#6E6A85] hover:bg-[#F4F3F9]"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium text-[#6E6A85] hover:bg-[#F4F3F9] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-6 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] disabled:opacity-60 text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] disabled:opacity-60 text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
                   >
                     {submitting ? 'Submitting...' : 'Submit Registration'}
                   </button>

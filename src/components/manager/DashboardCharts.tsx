@@ -626,8 +626,8 @@ export const EmployeeWorkloadChart: React.FC<EmployeeWorkloadProps> = ({
     .sort((a, b) => b.workloadPct - a.workloadPct || b.activeCount - a.activeCount);
 
   return (
-    <div className="bg-white rounded-[20px] p-6 shadow-[0_10px_30px_rgba(17,8,45,0.14)] border border-[#EAE8F3] flex flex-col justify-between h-full">
-      <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
+    <div className="bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3] flex flex-col justify-between h-full">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-3.5">
         <div>
           <h3 className="font-display text-base font-bold text-[#21113F]">
             Employee Workload
@@ -653,16 +653,16 @@ export const EmployeeWorkloadChart: React.FC<EmployeeWorkloadProps> = ({
       </div>
 
       {workloadRows.length === 0 ? (
-        <div className="py-10 text-center my-auto">
+        <div className="py-8 text-center my-auto">
           <p className="text-sm font-semibold text-[#21113F]">
             No approved employees yet
           </p>
-          <p className="text-xs text-[#6E6A85] mt-1">
+          <p className="text-xs text-[#6E6A85] mt-1 max-w-xs mx-auto">
             Approve employees and assign tasks to view team workload balance.
           </p>
         </div>
       ) : (
-        <div className="space-y-3.5 max-h-[280px] overflow-y-auto pr-1 my-auto">
+        <div className="space-y-2.5 max-h-[290px] overflow-y-auto pr-1 my-auto">
           {workloadRows.map((row) => (
             <div
               key={row.emp.id}
@@ -678,13 +678,13 @@ export const EmployeeWorkloadChart: React.FC<EmployeeWorkloadProps> = ({
                   </div>
                 </div>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${row.badgeClass}`}
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-semibold shrink-0 ${row.badgeClass}`}
                 >
                   {row.level}
                 </span>
               </div>
 
-              <div className="w-full h-2.5 rounded-full bg-[#EFEBF9] overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-[#EFEBF9] overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -694,7 +694,7 @@ export const EmployeeWorkloadChart: React.FC<EmployeeWorkloadProps> = ({
                 />
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6E6A85] font-mono-num">
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[11px] text-[#6E6A85] font-mono-num">
                 <span>
                   <strong className="text-[#21113F]">{row.activeCount}</strong> active task
                   {row.activeCount === 1 ? '' : 's'}
@@ -702,7 +702,7 @@ export const EmployeeWorkloadChart: React.FC<EmployeeWorkloadProps> = ({
                 </span>
                 <span>
                   {row.activeCount > 0
-                    ? `${row.totalDaysGiven}d total (${row.avgDaysGiven}d avg)`
+                    ? `${row.totalDaysGiven}d total · ${row.avgDaysGiven}d avg`
                     : '0 days allocated'}
                 </span>
               </div>

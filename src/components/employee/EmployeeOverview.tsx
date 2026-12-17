@@ -73,33 +73,35 @@ export const EmployeeOverview: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* 5 Employee KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
         {kpiCards.map((c) => (
           <button
             key={c.label}
             type="button"
             onClick={() => setActiveNav('tasks')}
-            className="text-left bg-white rounded-[20px] p-5 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3] hover:border-[#C5B3F7] hover:-translate-y-0.5 transition-all cursor-pointer"
+            className="text-left bg-white rounded-[16px] sm:rounded-[18px] p-3.5 sm:p-4 shadow-[0_8px_24px_rgba(17,8,45,0.12)] border border-[#EAE8F3] hover:border-[#C5B3F7] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between"
           >
             <div className="flex items-center justify-between gap-2">
-              <div className={`w-10 h-10 rounded-full ${c.bg} flex items-center justify-center`}>
+              <div className={`w-9 h-9 rounded-full ${c.bg} flex items-center justify-center shrink-0`}>
                 {c.icon}
               </div>
-              <span className="font-display text-2xl font-bold text-[#21113F] tabular-nums">
+              <span className="font-display text-xl sm:text-2xl font-bold text-[#21113F] tabular-nums">
                 {c.value}
               </span>
             </div>
-            <div className="mt-3 text-sm font-semibold text-[#21113F]">{c.label}</div>
+            <div className="mt-2.5 text-xs sm:text-[13px] font-semibold text-[#21113F] leading-snug">
+              {c.label}
+            </div>
           </button>
         ))}
       </div>
 
       {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         {/* My Recent Tasks */}
-        <div className="lg:col-span-7 bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
+        <div className="lg:col-span-7 bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3]">
           <div className="flex items-center justify-between gap-2 mb-4">
             <h2 className="font-display text-base font-bold text-[#21113F]">
               My Recent Tasks

@@ -11,7 +11,6 @@ import { LiveMeetingRoom } from './components/manager/LiveMeetingRoom';
 import { ManagerOverview } from './components/manager/ManagerOverview';
 import { ManagerTasksPage } from './components/manager/ManagerTasksPage';
 import { MeetingsPage } from './components/manager/MeetingsPage';
-import { TranscriptsPage } from './components/manager/TranscriptsPage';
 import { AIAssistantPage } from './components/shared/AIAssistantPage';
 import { NotificationsPage } from './components/shared/NotificationsPage';
 import { SettingsProfilePage } from './components/shared/SettingsProfilePage';
@@ -66,8 +65,6 @@ const MeetFlowRouter: React.FC = () => {
           return <MeetingsPage />;
         case 'live_meeting':
           return <LiveMeetingRoom />;
-        case 'transcripts':
-          return <TranscriptsPage />;
         case 'tasks':
           return <ManagerTasksPage />;
         case 'assistant':

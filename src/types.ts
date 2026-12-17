@@ -13,7 +13,6 @@ export type NavSection =
   | 'employees'
   | 'meetings'
   | 'live_meeting'
-  | 'transcripts'
   | 'tasks'
   | 'assistant'
   | 'notifications'

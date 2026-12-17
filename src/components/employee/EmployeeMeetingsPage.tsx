@@ -27,33 +27,33 @@ export const EmployeeMeetingsPage: React.FC = () => {
     : null;
 
   return (
-    <div className="space-y-5">
-      <div className="bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
-        <div className="pb-5 border-b border-[#EAE8F3]">
-          <h2 className="font-display text-xl font-bold text-[#21113F]">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
+        <div className="pb-4 border-b border-[#EAE8F3]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-[#21113F]">
             My Meetings
           </h2>
-          <p className="text-sm text-[#6E6A85] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#6E6A85] mt-0.5">
             View upcoming sessions you are invited to, meeting agendas, and shared post-meeting summaries.
           </p>
         </div>
 
         {permittedMeetings.length === 0 ? (
-          <div className="py-12 text-center text-sm text-[#6E6A85]">
+          <div className="py-10 text-center text-sm text-[#6E6A85]">
             You are not currently listed on any scheduled company meetings.
           </div>
         ) : (
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="mt-4 sm:mt-5 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
             {permittedMeetings.map((m) => {
               const organizer = state.users.find((u) => u.id === m.createdBy);
               return (
                 <div
                   key={m.id}
-                  className="p-5 rounded-[18px] border border-[#EAE8F3] bg-[#FAFAFD] flex flex-col justify-between gap-4"
+                  className="p-4 sm:p-5 rounded-2xl border border-[#EAE8F3] bg-[#FAFAFD] flex flex-col justify-between gap-3.5 sm:gap-4"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display text-base font-bold text-[#21113F]">
+                      <h3 className="font-display text-sm sm:text-base font-bold text-[#21113F]">
                         {m.title}
                       </h3>
                       <StatusBadge status={m.status} compact />

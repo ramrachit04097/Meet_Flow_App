@@ -104,52 +104,54 @@ export const ManagerOverview: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* 6 KPI Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3 sm:gap-4">
         {kpiCards.map((card) => (
           <button
             key={card.label}
             type="button"
             onClick={() => setActiveNav(card.target)}
-            className="text-left bg-white rounded-[20px] p-4 sm:p-5 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3] hover:border-[#C5B3F7] hover:-translate-y-0.5 transition-all cursor-pointer"
+            className="text-left bg-white rounded-[16px] sm:rounded-[18px] p-3.5 sm:p-4 shadow-[0_8px_24px_rgba(17,8,45,0.12)] border border-[#EAE8F3] hover:border-[#C5B3F7] hover:-translate-y-0.5 transition-all cursor-pointer min-h-[104px] flex flex-col justify-between"
           >
             <div className="flex items-center justify-between gap-2">
               <div
-                className={`w-10 h-10 rounded-full ${card.iconBg} flex items-center justify-center shrink-0`}
+                className={`w-9 h-9 rounded-full ${card.iconBg} flex items-center justify-center shrink-0`}
               >
                 {card.icon}
               </div>
-              <span className="font-display text-2xl font-bold text-[#21113F] tabular-nums">
+              <span className="font-display text-xl sm:text-2xl font-bold text-[#21113F] tabular-nums">
                 {card.value}
               </span>
             </div>
-            <div className="mt-3">
-              <div className="text-sm font-semibold text-[#21113F] truncate">
+            <div className="mt-2.5">
+              <div className="text-xs sm:text-[13px] font-semibold text-[#21113F] leading-snug">
                 {card.label}
               </div>
-              <div className="text-xs text-[#6E6A85] mt-0.5 truncate">{card.sub}</div>
+              <div className="text-[11px] sm:text-xs text-[#6E6A85] mt-0.5 leading-snug">
+                {card.sub}
+              </div>
             </div>
           </button>
         ))}
       </div>
 
       {/* Employee Workload Graph + Upcoming Meetings */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
         <div className="lg:col-span-6">
           <EmployeeWorkloadChart employees={companyEmployees} tasks={companyTasks} />
         </div>
 
-        <div className="lg:col-span-6 bg-white rounded-[20px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.18)] border border-[#EAE8F3] flex flex-col justify-between">
-          <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="lg:col-span-6 bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3] flex flex-col justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="font-display text-base font-bold text-[#21113F]">
               Upcoming Meetings
             </h3>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={openScheduleMeetingModal}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F2ECFF] hover:bg-[#E5DAFD] text-xs font-semibold text-[#4B19B8] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2ECFF] hover:bg-[#E5DAFD] text-xs font-semibold text-[#4B19B8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Schedule Meeting</span>
@@ -157,7 +159,7 @@ export const ManagerOverview: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveNav('meetings')}
-                className="text-xs font-semibold text-[#4B19B8] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#4B19B8] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
                 View all
               </button>
@@ -166,18 +168,18 @@ export const ManagerOverview: React.FC = () => {
 
           {nextMeeting ? (
             <div className="flex-1 flex flex-col justify-between gap-4">
-              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-[#FAFAFD] border border-[#EAE8F3]">
-                <div className="w-16 h-16 rounded-2xl bg-[#F2ECFF] text-[#4B19B8] flex flex-col items-center justify-center border border-[#DFD2FA] shadow-inner shrink-0">
-                  <Calendar className="w-5 h-5 mb-0.5" />
+              <div className="flex flex-col sm:flex-row items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-[#FAFAFD] border border-[#EAE8F3]">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F2ECFF] text-[#4B19B8] flex flex-col items-center justify-center border border-[#DFD2FA] shrink-0">
+                  <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mb-0.5" />
                   <span className="font-mono-num text-xs font-bold">
                     {nextMeeting.date.slice(8, 10)}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0 text-center sm:text-left">
-                  <div className="text-base font-bold text-[#21113F] truncate">
+                  <div className="text-sm sm:text-base font-bold text-[#21113F] truncate">
                     {nextMeeting.title}
                   </div>
-                  <div className="font-display text-sm font-semibold text-[#4B19B8] mt-0.5">
+                  <div className="font-display text-xs sm:text-sm font-semibold text-[#4B19B8] mt-0.5">
                     {formatReadableDate(nextMeeting.date)}
                   </div>
                   <div className="text-xs text-[#6E6A85] mt-0.5 font-mono-num">
@@ -189,10 +191,11 @@ export const ManagerOverview: React.FC = () => {
               {upcomingMeetings.length > 1 && (
                 <div className="space-y-2">
                   {upcomingMeetings.slice(1, 3).map((m) => (
-                    <div
+                    <button
                       key={m.id}
+                      type="button"
                       onClick={() => setActiveNav('meetings')}
-                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAFAFD] border border-[#EAE8F3] hover:border-[#C5B3F7] cursor-pointer transition-colors"
+                      className="w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAFAFD] border border-[#EAE8F3] hover:border-[#C5B3F7] cursor-pointer transition-colors"
                     >
                       <span className="text-sm font-medium text-[#21113F] truncate">
                         {m.title}
@@ -200,7 +203,7 @@ export const ManagerOverview: React.FC = () => {
                       <span className="text-xs font-mono-num text-[#6E6A85] whitespace-nowrap shrink-0">
                         {formatReadableDate(m.date)} · {m.startTime}
                       </span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}
@@ -209,7 +212,7 @@ export const ManagerOverview: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => startMeetingSession(nextMeeting.id)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] text-white text-sm font-semibold shadow-[0_6px_16px_rgba(75,25,184,0.28)] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] text-white text-sm font-semibold shadow-[0_6px_16px_rgba(75,25,184,0.28)] transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   <Play className="w-4 h-4" />
                   <span>Start Meeting</span>
@@ -220,28 +223,23 @@ export const ManagerOverview: React.FC = () => {
                     updateMeeting(nextMeeting.id, { rsvpSent: true });
                     showToast(`RSVP reminders sent for "${nextMeeting.title}".`);
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl border border-[#EAE8F3] hover:bg-[#F5F2FF] text-xs font-semibold text-[#4B19B8] transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl border border-[#EAE8F3] hover:bg-[#F5F2FF] text-xs font-semibold text-[#4B19B8] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   {nextMeeting.rsvpSent ? 'Reminders Sent' : 'Send RSVP'}
                 </button>
               </div>
             </div>
           ) : (
-            <div className="text-center my-auto py-6">
-              <CalendarClock className="w-10 h-10 text-[#6334D5] mx-auto mb-3" />
+            <div className="text-center my-auto py-8 px-2">
+              <div className="w-12 h-12 rounded-2xl bg-[#F2ECFF] text-[#6334D5] flex items-center justify-center mx-auto mb-3">
+                <CalendarClock className="w-6 h-6" />
+              </div>
               <div className="font-display text-base font-bold text-[#21113F]">
                 No Upcoming Meetings
               </div>
-              <p className="text-xs text-[#6E6A85] mt-1 mb-4">
-                Schedule a sync to capture transcripts and extract tasks.
+              <p className="text-xs text-[#6E6A85] mt-1 max-w-xs mx-auto leading-relaxed">
+                Use Schedule Meeting above to plan a sync, capture transcripts, and extract tasks.
               </p>
-              <button
-                type="button"
-                onClick={openScheduleMeetingModal}
-                className="px-5 py-2.5 rounded-xl bg-[#4B19B8] text-white text-sm font-semibold hover:bg-[#5B25D1] cursor-pointer"
-              >
-                + Schedule Meeting
-              </button>
             </div>
           )}
         </div>

@@ -50,35 +50,35 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden bg-gradient-to-br from-[#190C33] via-[#241247] to-[#1A0D38] flex items-center justify-center p-4 sm:p-8">
+    <div className="min-h-screen w-full relative overflow-x-hidden bg-gradient-to-br from-[#190C33] via-[#241247] to-[#1A0D38] flex items-center justify-center p-3 sm:p-6">
       <div
-        className="pointer-events-none fixed -top-32 -left-24 w-[480px] h-[480px] rounded-full opacity-25 blur-[120px]"
+        className="pointer-events-none fixed -top-32 -left-24 w-[420px] h-[420px] rounded-full opacity-25 blur-[120px]"
         style={{ background: 'radial-gradient(circle, #20C55E 0%, transparent 70%)' }}
       />
       <div
-        className="pointer-events-none fixed -bottom-32 -right-24 w-[540px] h-[540px] rounded-full opacity-35 blur-[130px]"
+        className="pointer-events-none fixed -bottom-32 -right-24 w-[480px] h-[480px] rounded-full opacity-35 blur-[130px]"
         style={{ background: 'radial-gradient(circle, #6334D5 0%, transparent 70%)' }}
       />
 
-      <div className="relative z-10 w-full max-w-[1040px] rounded-[28px] bg-[#33256B]/90 border border-white/10 shadow-[0_30px_90px_rgba(10,4,28,0.65)] p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="relative z-10 w-full max-w-[960px] rounded-[24px] bg-[#33256B]/90 border border-white/10 shadow-[0_24px_70px_rgba(10,4,28,0.65)] p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
         {/* Left Royal Purple Brand Column */}
-        <div className="lg:col-span-5 rounded-[22px] bg-gradient-to-b from-[#4B19B8] to-[#321288] p-7 sm:p-9 text-white flex flex-col justify-between shadow-lg">
+        <div className="lg:col-span-5 rounded-[18px] sm:rounded-[20px] bg-gradient-to-b from-[#4B19B8] to-[#321288] p-5 sm:p-7 lg:p-8 text-white flex flex-col justify-between shadow-lg">
           <div>
-            <MeetFlowLogo size="lg" />
-            <div className="mt-10">
-              <h1 className="font-display text-3xl sm:text-[34px] font-bold leading-tight tracking-tight text-balance">
+            <MeetFlowLogo size="md" />
+            <div className="mt-4 lg:mt-10">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-balance">
                 Welcome to MeetFlow
               </h1>
             </div>
           </div>
-          <div />
+          <div className="hidden lg:block" />
         </div>
 
         {/* Right Pure White Login Card */}
-        <div className="lg:col-span-7 bg-white rounded-[22px] p-6 sm:p-9 shadow-[0_12px_36px_rgba(17,8,45,0.22)] flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white rounded-[18px] sm:rounded-[20px] p-5 sm:p-7 lg:p-8 shadow-[0_12px_36px_rgba(17,8,45,0.22)] flex flex-col justify-between">
           <div>
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#21113F]">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#21113F]">
                 Sign in to your workspace
               </h2>
             </div>

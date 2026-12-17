@@ -5,7 +5,6 @@ import {
   CalendarClock,
   CheckSquare,
   ChevronDown,
-  FileText,
   Home,
   LogOut,
   Menu,
@@ -66,7 +65,6 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       badge: pendingEmployeesCount > 0 ? pendingEmployeesCount : undefined,
     },
     { id: 'meetings', label: 'Meetings', icon: <CalendarClock className="w-[18px] h-[18px]" /> },
-    { id: 'transcripts', label: 'Transcripts', icon: <FileText className="w-[18px] h-[18px]" /> },
     { id: 'tasks', label: 'Tasks', icon: <CheckSquare className="w-[18px] h-[18px]" /> },
     { id: 'assistant', label: 'AI Assistant', icon: <Bot className="w-[18px] h-[18px]" /> },
     {
@@ -178,39 +176,39 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   );
 
   return (
-    <div className="min-h-screen w-full relative bg-gradient-to-br from-[#190C33] via-[#241247] to-[#1A0D38] p-2 sm:p-4 lg:p-6 flex justify-center">
-      {/* Subtle atmospheric glow matching reference dashboard */}
+    <div className="min-h-screen w-full relative overflow-x-hidden bg-gradient-to-br from-[#190C33] via-[#241247] to-[#1A0D38] p-0 sm:p-3 lg:p-5 flex justify-center">
+      {/* Subtle atmospheric glow */}
       <div
-        className="pointer-events-none fixed top-0 left-1/4 w-[500px] h-[500px] rounded-full opacity-20 blur-[140px]"
+        className="pointer-events-none fixed top-0 left-1/4 w-[440px] h-[440px] rounded-full opacity-20 blur-[140px]"
         style={{ background: 'radial-gradient(circle, #20C55E 0%, transparent 70%)' }}
       />
       <div
-        className="pointer-events-none fixed bottom-0 right-1/5 w-[560px] h-[560px] rounded-full opacity-30 blur-[150px]"
+        className="pointer-events-none fixed bottom-0 right-1/5 w-[480px] h-[480px] rounded-full opacity-25 blur-[150px]"
         style={{ background: 'radial-gradient(circle, #6334D5 0%, transparent 70%)' }}
       />
 
       {/* Main Rounded Indigo Shell Container */}
-      <div className="relative z-10 w-full max-w-[1440px] rounded-[28px] bg-[#362871]/95 border border-white/10 shadow-[0_32px_90px_rgba(10,4,28,0.62)] p-3 sm:p-4 lg:p-5 flex gap-4 lg:gap-6 min-h-[calc(100vh-3rem)]">
+      <div className="relative z-10 w-full max-w-[1440px] sm:rounded-[24px] bg-[#362871]/95 sm:border border-white/10 shadow-[0_24px_70px_rgba(10,4,28,0.58)] p-3 sm:p-4 lg:p-5 flex gap-4 lg:gap-5 min-h-screen sm:min-h-[calc(100vh-1.5rem)] lg:min-h-[calc(100vh-2.5rem)]">
         {/* Desktop Royal Purple Sidebar */}
-        <aside className="hidden lg:block w-[240px] shrink-0 rounded-[22px] bg-gradient-to-b from-[#4C19BA] via-[#41169F] to-[#321286] shadow-[0_14px_34px_rgba(17,8,45,0.35)] overflow-hidden">
+        <aside className="hidden lg:block w-[224px] xl:w-[238px] shrink-0 rounded-[20px] bg-gradient-to-b from-[#4C19BA] via-[#41169F] to-[#321286] shadow-[0_12px_30px_rgba(17,8,45,0.32)] overflow-hidden">
           <SidebarContent />
         </aside>
 
-        {/* Mobile Drawer Sidebar */}
+        {/* Mobile / Tablet Drawer Sidebar */}
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 lg:hidden flex">
             <div
               className="fixed inset-0 bg-[#14082B]/70 backdrop-blur-sm"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <aside className="relative w-[264px] h-full bg-gradient-to-b from-[#4C19BA] to-[#321286] shadow-2xl z-10">
+            <aside className="relative w-[264px] max-w-[82vw] h-full bg-gradient-to-b from-[#4C19BA] to-[#321286] shadow-2xl z-10">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="absolute top-5 right-4 w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center"
+                className="absolute top-4 right-3 w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
               <SidebarContent />
             </aside>
@@ -220,21 +218,21 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
         {/* Main Viewport */}
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Top Header */}
-          <header className="flex flex-wrap items-center justify-between gap-4 px-1 sm:px-2 pb-5">
-            <div className="flex items-center gap-3 min-w-0">
+          <header className="flex items-center justify-between gap-3 px-0.5 sm:px-1 pb-3.5 sm:pb-4">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="lg:hidden w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center shrink-0"
+                className="lg:hidden w-11 h-11 rounded-xl bg-white/10 hover:bg-white/15 text-white flex items-center justify-center shrink-0"
               >
                 <Menu className="w-5 h-5" />
               </button>
               <div className="min-w-0">
-                <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-bold text-white tracking-tight truncate">
+                <h1 className="font-display text-lg sm:text-xl lg:text-2xl font-bold text-white tracking-tight truncate">
                   Welcome back, {currentUser.fullName.split(' ')[0]}!
                 </h1>
-                <p className="text-xs sm:text-sm text-indigo-200/80 mt-0.5 truncate">
+                <p className="text-xs sm:text-[13px] text-indigo-200/80 mt-0.5 truncate">
                   {isManager
                     ? "Here's what's happening with your team today."
                     : "Here's your work overview."}
@@ -242,13 +240,13 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 justify-end">
+            <div className="flex items-center gap-2 sm:gap-3 justify-end shrink-0">
               {/* Notification Icon */}
               <button
                 type="button"
                 onClick={() => handleNavigate('notifications')}
                 aria-label="Notifications"
-                className="relative w-10 h-10 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                className="relative w-11 h-11 sm:w-10 sm:h-10 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
               >
                 <Bell className="w-[18px] h-[18px]" />
                 {unreadNotifs.length > 0 && (
@@ -263,8 +261,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 <button
                   type="button"
                   onClick={() => setProfileMenuOpen((o) => !o)}
-                  className="flex items-center gap-2 p-1 pr-2 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 sm:gap-2 p-1 pr-2 rounded-xl hover:bg-white/10 transition-colors min-h-[44px] sm:min-h-[40px] cursor-pointer"
                   aria-label="Account menu"
+                  aria-expanded={profileMenuOpen}
                 >
                   <Avatar
                     src={currentUser.avatarUrl}
@@ -275,41 +274,47 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 </button>
 
                 {profileMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-[#EAE8F3] py-2 z-40">
-                    <div className="px-4 py-2.5 border-b border-[#EAE8F3]">
-                      <div className="text-sm font-bold text-[#21113F] truncate">
-                        {currentUser.fullName}
+                  <>
+                    <div
+                      className="fixed inset-0 z-30"
+                      onClick={() => setProfileMenuOpen(false)}
+                    />
+                    <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-[#EAE8F3] py-2 z-40">
+                      <div className="px-4 py-2.5 border-b border-[#EAE8F3]">
+                        <div className="text-sm font-bold text-[#21113F] truncate">
+                          {currentUser.fullName}
+                        </div>
+                        <div className="text-xs text-[#6E6A85] truncate">
+                          {currentUser.designation}
+                        </div>
                       </div>
-                      <div className="text-xs text-[#6E6A85] truncate">
-                        {currentUser.designation}
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate('profile')}
+                        className="w-full text-left px-4 py-2.5 text-sm text-[#21113F] hover:bg-[#F5F2FF] flex items-center gap-2.5 cursor-pointer"
+                      >
+                        <UserIcon className="w-4 h-4 text-[#4B19B8]" />
+                        <span>Profile</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate('settings')}
+                        className="w-full text-left px-4 py-2.5 text-sm text-[#21113F] hover:bg-[#F5F2FF] flex items-center gap-2.5 cursor-pointer"
+                      >
+                        <Settings className="w-4 h-4 text-[#4B19B8]" />
+                        <span>Settings</span>
+                      </button>
+                      <div className="my-1 border-t border-[#EAE8F3]" />
+                      <button
+                        type="button"
+                        onClick={logout}
+                        className="w-full text-left px-4 py-2.5 text-sm text-[#DC2626] hover:bg-[#FEF2F2] flex items-center gap-2.5 cursor-pointer"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>Logout</span>
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate('profile')}
-                      className="w-full text-left px-4 py-2 text-sm text-[#21113F] hover:bg-[#F5F2FF] flex items-center gap-2.5"
-                    >
-                      <UserIcon className="w-4 h-4 text-[#4B19B8]" />
-                      <span>Profile</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate('settings')}
-                      className="w-full text-left px-4 py-2 text-sm text-[#21113F] hover:bg-[#F5F2FF] flex items-center gap-2.5"
-                    >
-                      <Settings className="w-4 h-4 text-[#4B19B8]" />
-                      <span>Settings</span>
-                    </button>
-                    <div className="my-1 border-t border-[#EAE8F3]" />
-                    <button
-                      type="button"
-                      onClick={logout}
-                      className="w-full text-left px-4 py-2 text-sm text-[#DC2626] hover:bg-[#FEF2F2] flex items-center gap-2.5"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Logout</span>
-                    </button>
-                  </div>
+                  </>
                 )}
               </div>
             </div>

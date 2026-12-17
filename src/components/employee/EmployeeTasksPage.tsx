@@ -53,21 +53,21 @@ export const EmployeeTasksPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#EAE8F3]">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-[#EAE8F3]">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#21113F]">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#21113F]">
               My Assigned Tasks
             </h2>
-            <p className="text-sm text-[#6E6A85] mt-0.5">
+            <p className="text-xs sm:text-sm text-[#6E6A85] mt-0.5">
               Select a task to inspect details and update your progress from Pending to In Progress to Completed.
             </p>
           </div>
         </div>
 
         {/* Filter Controls */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2">
           {(
             [
               { key: 'ALL', label: 'All' },
@@ -81,7 +81,7 @@ export const EmployeeTasksPage: React.FC = () => {
               key={tab.key}
               type="button"
               onClick={() => setFilter(tab.key)}
-              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+              className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 filter === tab.key
                   ? 'bg-[#4B19B8] text-white shadow-sm'
                   : 'bg-[#F4F2FA] text-[#6E6A85] hover:text-[#21113F]'
@@ -145,7 +145,7 @@ export const EmployeeTasksPage: React.FC = () => {
                 Select a task from the list to view details and update progress.
               </div>
             ) : (
-              <div className="p-6 rounded-2xl border border-[#EAE8F3] bg-[#FAFAFD] space-y-5">
+              <div className="p-4 sm:p-5 lg:p-6 rounded-2xl border border-[#EAE8F3] bg-[#FAFAFD] space-y-4 sm:space-y-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="font-display text-lg font-bold text-[#21113F]">
@@ -243,9 +243,9 @@ export const EmployeeTasksPage: React.FC = () => {
                         onClick={() =>
                           handleStatusUpdate(activeTask.id, 'IN_PROGRESS')
                         }
-                        className="px-5 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] text-white text-sm font-semibold shadow-sm cursor-pointer"
+                        className="w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer"
                       >
-                        Update Progress: Start Work (In Progress)
+                        Start Work (In Progress)
                       </button>
                     )}
 
@@ -255,9 +255,9 @@ export const EmployeeTasksPage: React.FC = () => {
                         onClick={() =>
                           handleStatusUpdate(activeTask.id, 'COMPLETED')
                         }
-                        className="px-5 py-2.5 rounded-xl bg-[#20C55E] hover:bg-[#19AF51] text-white text-sm font-semibold shadow-sm cursor-pointer"
+                        className="w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl bg-[#20C55E] hover:bg-[#19AF51] text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer"
                       >
-                        Update Progress: Mark Completed
+                        Mark Completed
                       </button>
                     )}
 

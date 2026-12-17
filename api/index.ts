@@ -1247,6 +1247,77 @@ export function createApiApp(): express.Express {
     })
   );
 
+  app.post(
+    '/api/meetings/delete',
+    requireAuth,
+    requireManager,
+    asyncWrap(async (req: AuthedRequest, res: Response) => {
+      const sb = req.supabase!;
+      const mgr = req.authUser!;
+      const { ids, deleteAll } = (req.body || {}) as {
+        ids?: string[];
+        deleteAll?: boolean;
+      };
+
+      if (deleteAll) {
+        const { error } = await sb
+          .from('meetings')
+          .delete()
+          .eq('company_id', mgr.companyId);
+
+        if (error) {
+          res.status(500).json({ error: 'Failed to delete all meetings.' });
+          return;
+        }
+
+        await sb.from('activities').insert({
+          id: `act-${Date.now()}`,
+          company_id: mgr.companyId,
+          actor_name: mgr.fullName,
+          actor_id: mgr.id,
+          action: 'deleted all',
+          target: 'company meetings',
+          timestamp: nowTimestamp(),
+        });
+
+        res.json({ ok: true, deletedAll: true });
+        return;
+      }
+
+      const cleanIds = Array.isArray(ids)
+        ? ids.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+        : [];
+
+      if (cleanIds.length === 0) {
+        res.status(400).json({ error: 'Select at least one meeting to delete.' });
+        return;
+      }
+
+      const { error } = await sb
+        .from('meetings')
+        .delete()
+        .eq('company_id', mgr.companyId)
+        .in('id', cleanIds);
+
+      if (error) {
+        res.status(500).json({ error: 'Failed to delete selected meetings.' });
+        return;
+      }
+
+      await sb.from('activities').insert({
+        id: `act-${Date.now()}`,
+        company_id: mgr.companyId,
+        actor_name: mgr.fullName,
+        actor_id: mgr.id,
+        action: 'deleted',
+        target: `${cleanIds.length} meeting${cleanIds.length === 1 ? '' : 's'}`,
+        timestamp: nowTimestamp(),
+      });
+
+      res.json({ ok: true, deletedCount: cleanIds.length });
+    })
+  );
+
   // Transcripts
   app.put(
     '/api/transcripts/:meetingId',
@@ -1296,6 +1367,97 @@ export function createApiApp(): express.Express {
       }
 
       res.json({ ok: true });
+    })
+  );
+
+  app.post(
+    '/api/transcripts/delete',
+    requireAuth,
+    requireManager,
+    asyncWrap(async (req: AuthedRequest, res: Response) => {
+      const sb = req.supabase!;
+      const mgr = req.authUser!;
+      const { ids, deleteAll } = (req.body || {}) as {
+        ids?: string[];
+        deleteAll?: boolean;
+      };
+
+      if (deleteAll) {
+        const { error: trErr } = await sb
+          .from('transcripts')
+          .delete()
+          .eq('company_id', mgr.companyId);
+
+        if (trErr) {
+          res.status(500).json({ error: 'Failed to delete all transcripts.' });
+          return;
+        }
+
+        await sb.from('ai_analyses').delete().eq('company_id', mgr.companyId);
+
+        await sb.from('activities').insert({
+          id: `act-${Date.now()}`,
+          company_id: mgr.companyId,
+          actor_name: mgr.fullName,
+          actor_id: mgr.id,
+          action: 'deleted all',
+          target: 'meeting transcripts',
+          timestamp: nowTimestamp(),
+        });
+
+        res.json({ ok: true, deletedAll: true });
+        return;
+      }
+
+      const cleanIds = Array.isArray(ids)
+        ? ids.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+        : [];
+
+      if (cleanIds.length === 0) {
+        res.status(400).json({ error: 'Select at least one transcript to delete.' });
+        return;
+      }
+
+      const { data: matchingRows } = await sb
+        .from('transcripts')
+        .select('id, meeting_id')
+        .eq('company_id', mgr.companyId)
+        .in('id', cleanIds);
+
+      const { error: trErr } = await sb
+        .from('transcripts')
+        .delete()
+        .eq('company_id', mgr.companyId)
+        .in('id', cleanIds);
+
+      if (trErr) {
+        res.status(500).json({ error: 'Failed to delete selected transcripts.' });
+        return;
+      }
+
+      const meetingIds = (matchingRows || [])
+        .map((r) => String((r as Record<string, unknown>).meeting_id || ''))
+        .filter(Boolean);
+
+      if (meetingIds.length > 0) {
+        await sb
+          .from('ai_analyses')
+          .delete()
+          .eq('company_id', mgr.companyId)
+          .in('meeting_id', meetingIds);
+      }
+
+      await sb.from('activities').insert({
+        id: `act-${Date.now()}`,
+        company_id: mgr.companyId,
+        actor_name: mgr.fullName,
+        actor_id: mgr.id,
+        action: 'deleted',
+        target: `${cleanIds.length} transcript${cleanIds.length === 1 ? '' : 's'}`,
+        timestamp: nowTimestamp(),
+      });
+
+      res.json({ ok: true, deletedCount: cleanIds.length });
     })
   );
 

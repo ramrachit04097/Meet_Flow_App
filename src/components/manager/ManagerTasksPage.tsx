@@ -128,14 +128,14 @@ export const ManagerTasksPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#EAE8F3]">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EAE8F3]">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#21113F]">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#21113F]">
               Team Task Management
             </h2>
-            <p className="text-sm text-[#6E6A85] mt-0.5">
+            <p className="text-xs sm:text-sm text-[#6E6A85] mt-0.5">
               Create, assign, prioritize, and monitor task execution across your team.
             </p>
           </div>
@@ -143,7 +143,7 @@ export const ManagerTasksPage: React.FC = () => {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create Task</span>
@@ -151,7 +151,7 @@ export const ManagerTasksPage: React.FC = () => {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {(
             [
               { key: 'ALL', label: 'All Tasks' },
@@ -165,7 +165,7 @@ export const ManagerTasksPage: React.FC = () => {
               key={tab.key}
               type="button"
               onClick={() => setFilter(tab.key)}
-              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 filter === tab.key
                   ? 'bg-[#4B19B8] text-white shadow-sm'
                   : 'bg-[#F4F2FA] text-[#6E6A85] hover:text-[#21113F]'
@@ -176,78 +176,66 @@ export const ManagerTasksPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Tasks Table */}
-        <div className="mt-5 overflow-x-auto">
+        {/* Responsive Tasks List */}
+        <div className="mt-4">
           {filteredTasks.length === 0 ? (
             <div className="py-12 text-center">
               <CheckSquare className="w-10 h-10 text-[#A899D6] mx-auto mb-3" />
               <div className="font-display text-base font-bold text-[#21113F]">
                 No tasks in this category
               </div>
-              <p className="text-sm text-[#6E6A85] mt-1">
+              <p className="text-xs sm:text-sm text-[#6E6A85] mt-1 max-w-sm mx-auto">
                 Create a task manually or analyze a meeting transcript to approve and assign tasks.
               </p>
             </div>
           ) : (
-            <table className="w-full text-left border-collapse min-w-[840px]">
-              <thead>
-                <tr className="border-b border-[#EAE8F3] text-xs font-semibold text-[#6E6A85]">
-                  <th className="py-3 pr-4">Task Title</th>
-                  <th className="py-3 pr-4">Assigned Employee</th>
-                  <th className="py-3 pr-4">Priority</th>
-                  <th className="py-3 pr-4">Assigned</th>
-                  <th className="py-3 pr-4">Deadline</th>
-                  <th className="py-3 pr-4">Status</th>
-                  <th className="py-3 pr-4">Related Meeting</th>
-                  <th className="py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F3F1FA] text-sm">
+            <>
+              {/* Mobile Stacked Cards */}
+              <div className="md:hidden space-y-3">
                 {filteredTasks.map((task) => {
                   const emp = state.users.find((u) => u.id === task.assignedToId);
                   const overdue = isTaskOverdue(task);
                   return (
-                    <tr key={task.id} className="hover:bg-[#FAF9FE] transition-colors">
-                      <td className="py-3.5 pr-4 max-w-[230px]">
-                        <div className="font-semibold text-[#21113F] truncate">
-                          {task.title}
+                    <div
+                      key={task.id}
+                      className="p-4 rounded-2xl border border-[#EAE8F3] bg-[#FAFAFD] space-y-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-semibold text-sm text-[#21113F]">
+                            {task.title}
+                          </div>
+                          {task.description && (
+                            <p className="text-xs text-[#6E6A85] mt-0.5 line-clamp-2">
+                              {task.description}
+                            </p>
+                          )}
                         </div>
-                        <div className="text-xs text-[#6E6A85] truncate">
-                          {task.description}
-                        </div>
-                      </td>
-                      <td className="py-3.5 pr-4">
+                        <StatusBadge
+                          status={overdue ? 'OVERDUE' : task.status}
+                          compact
+                        />
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6A85]">
                         <div className="flex items-center gap-2">
                           <Avatar
                             src={emp?.avatarUrl}
                             name={emp?.fullName || 'Team'}
                             size="xs"
                           />
-                          <span className="text-sm text-[#21113F] whitespace-nowrap">
+                          <span className="font-medium text-[#21113F]">
                             {emp?.fullName || 'Unassigned'}
                           </span>
                         </div>
-                      </td>
-                      <td className="py-3.5 pr-4">
                         <StatusBadge status={task.priority} compact />
-                      </td>
-                      <td className="py-3.5 pr-4 font-mono-num text-xs text-[#6E6A85] whitespace-nowrap">
-                        {formatReadableDate(task.assignedDate)}
-                      </td>
-                      <td className="py-3.5 pr-4 font-mono-num text-xs text-[#21113F] whitespace-nowrap">
-                        {formatReadableDate(task.deadline)}
-                      </td>
-                      <td className="py-3.5 pr-4">
-                        <StatusBadge
-                          status={overdue ? 'OVERDUE' : task.status}
-                          compact
-                        />
-                      </td>
-                      <td className="py-3.5 pr-4 text-xs text-[#4B19B8] max-w-[160px] truncate">
-                        {task.relatedMeetingTitle || 'Manual Task'}
-                      </td>
-                      <td className="py-3.5 text-right">
-                        <div className="inline-flex items-center gap-1 justify-end">
+                      </div>
+
+                      <div className="pt-2 border-t border-[#EAE8F3] flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono-num text-[#6E6A85]">
+                          Due {formatReadableDate(task.deadline)}
+                        </span>
+                        <div className="flex items-center gap-1">
                           <button
                             type="button"
                             onClick={() => setDetailTask(task)}
@@ -273,12 +261,106 @@ export const ManagerTasksPage: React.FC = () => {
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
-                      </td>
-                    </tr>
+                      </div>
+                    </div>
                   );
                 })}
-              </tbody>
-            </table>
+              </div>
+
+              {/* Tablet / Desktop Table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse min-w-[780px]">
+                  <thead>
+                    <tr className="border-b border-[#EAE8F3] text-xs font-semibold text-[#6E6A85]">
+                      <th className="py-3 pr-4">Task Title</th>
+                      <th className="py-3 pr-4">Assigned To</th>
+                      <th className="py-3 pr-4">Priority</th>
+                      <th className="py-3 pr-4">Assigned</th>
+                      <th className="py-3 pr-4">Deadline</th>
+                      <th className="py-3 pr-4">Status</th>
+                      <th className="py-3 pr-4">Meeting</th>
+                      <th className="py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#F3F1FA] text-sm">
+                    {filteredTasks.map((task) => {
+                      const emp = state.users.find((u) => u.id === task.assignedToId);
+                      const overdue = isTaskOverdue(task);
+                      return (
+                        <tr key={task.id} className="hover:bg-[#FAF9FE] transition-colors">
+                          <td className="py-3 pr-4 max-w-[220px]">
+                            <div className="font-semibold text-[#21113F] truncate">
+                              {task.title}
+                            </div>
+                            <div className="text-xs text-[#6E6A85] truncate">
+                              {task.description}
+                            </div>
+                          </td>
+                          <td className="py-3 pr-4">
+                            <div className="flex items-center gap-2">
+                              <Avatar
+                                src={emp?.avatarUrl}
+                                name={emp?.fullName || 'Team'}
+                                size="xs"
+                              />
+                              <span className="text-sm text-[#21113F] whitespace-nowrap">
+                                {emp?.fullName || 'Unassigned'}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="py-3 pr-4">
+                            <StatusBadge status={task.priority} compact />
+                          </td>
+                          <td className="py-3 pr-4 font-mono-num text-xs text-[#6E6A85] whitespace-nowrap">
+                            {formatReadableDate(task.assignedDate)}
+                          </td>
+                          <td className="py-3 pr-4 font-mono-num text-xs text-[#21113F] whitespace-nowrap">
+                            {formatReadableDate(task.deadline)}
+                          </td>
+                          <td className="py-3 pr-4">
+                            <StatusBadge
+                              status={overdue ? 'OVERDUE' : task.status}
+                              compact
+                            />
+                          </td>
+                          <td className="py-3 pr-4 text-xs text-[#4B19B8] max-w-[150px] truncate">
+                            {task.relatedMeetingTitle || 'Manual Task'}
+                          </td>
+                          <td className="py-3 text-right">
+                            <div className="inline-flex items-center gap-1 justify-end">
+                              <button
+                                type="button"
+                                onClick={() => setDetailTask(task)}
+                                aria-label="View task details"
+                                className="p-2 rounded-lg text-[#6E6A85] hover:text-[#4B19B8] hover:bg-[#F2ECFF] cursor-pointer"
+                              >
+                                <Eye className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(task)}
+                                aria-label="Edit task"
+                                className="p-2 rounded-lg text-[#6E6A85] hover:text-[#4B19B8] hover:bg-[#F2ECFF] cursor-pointer"
+                              >
+                                <Edit3 className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteTask(task.id)}
+                                aria-label="Delete task"
+                                className="p-2 rounded-lg text-[#6E6A85] hover:text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </div>

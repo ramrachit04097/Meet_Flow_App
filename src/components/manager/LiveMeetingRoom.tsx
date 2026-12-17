@@ -197,9 +197,9 @@ export const LiveMeetingRoom: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Top Bar */}
-      <div className="bg-white rounded-[22px] p-5 sm:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -210,38 +210,38 @@ export const LiveMeetingRoom: React.FC = () => {
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="min-w-0">
-            <h2 className="font-display text-lg sm:text-xl font-bold text-[#21113F] truncate">
+            <h2 className="font-display text-base sm:text-xl font-bold text-[#21113F] truncate">
               {meeting.title}
             </h2>
-            <p className="text-xs text-[#6E6A85] mt-0.5">
+            <p className="text-xs text-[#6E6A85] mt-0.5 truncate">
               {meeting.date} · {meeting.startTime}–{meeting.endTime} · {participants.length} participants
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           {/* Live Recording Indicator — ONLY active while recording */}
           {recordingState === 'RECORDING' && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-xs font-bold">
               <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse" />
               <span>REC · {micMode === 'REAL' ? 'Mic Active' : 'Capture Active'}</span>
             </div>
           )}
           {recordingState === 'PAUSED' && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#F4F2FA] border border-[#DFD2FA] text-[#4B19B8] text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F4F2FA] border border-[#DFD2FA] text-[#4B19B8] text-xs font-bold">
               <span>Paused</span>
             </div>
           )}
 
           {/* Meeting Timer */}
-          <div className="px-4 py-2 rounded-xl bg-[#21113F] text-white font-mono-num text-sm font-semibold">
+          <div className="px-3.5 py-2 rounded-xl bg-[#21113F] text-white font-mono-num text-xs sm:text-sm font-semibold">
             {formatTimer(elapsedSeconds)}
           </div>
 
           <button
             type="button"
             onClick={() => setFinishModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-[#20C55E] hover:bg-[#19AF51] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#20C55E] hover:bg-[#19AF51] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             End Meeting
           </button>
@@ -249,10 +249,10 @@ export const LiveMeetingRoom: React.FC = () => {
       </div>
 
       {/* Main Meeting Room Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         {/* Recording Controls + Participants */}
-        <div className="lg:col-span-4 space-y-5">
-          <div className="bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
+        <div className="lg:col-span-4 space-y-4 sm:space-y-5">
+          <div className="bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_10px_28px_rgba(17,8,45,0.14)] border border-[#EAE8F3]">
             <h3 className="font-display text-base font-bold text-[#21113F]">
               Audio Recording Controls
             </h3>
@@ -260,12 +260,12 @@ export const LiveMeetingRoom: React.FC = () => {
               Record meeting audio in your browser and log structured speaker notes.
             </p>
 
-            <div className="mt-5 grid grid-cols-3 gap-2.5">
+            <div className="mt-4 grid grid-cols-3 gap-2">
               <button
                 type="button"
                 disabled={recordingState === 'RECORDING'}
                 onClick={handleStartRecording}
-                className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                className={`py-2.5 px-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   recordingState === 'RECORDING'
                     ? 'bg-[#F4F2FA] text-[#A899D6] cursor-not-allowed'
                     : 'bg-[#4B19B8] hover:bg-[#5B25D1] text-white shadow'
@@ -276,35 +276,35 @@ export const LiveMeetingRoom: React.FC = () => {
                 ) : (
                   <Mic className="w-4 h-4" />
                 )}
-                <span>{recordingState === 'PAUSED' ? 'Resume' : 'Start Recording'}</span>
+                <span>{recordingState === 'PAUSED' ? 'Resume' : 'Record'}</span>
               </button>
 
               <button
                 type="button"
                 disabled={recordingState !== 'RECORDING'}
                 onClick={handlePauseRecording}
-                className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex flex-col items-center gap-1.5 border transition-all cursor-pointer ${
+                className={`py-2.5 px-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-1.5 border transition-all cursor-pointer ${
                   recordingState !== 'RECORDING'
                     ? 'border-[#EAE8F3] text-[#B8B3CC] cursor-not-allowed'
                     : 'border-[#DFD2FA] bg-[#F3EEFF] text-[#4B19B8] hover:bg-[#E7DCFF]'
                 }`}
               >
                 <Pause className="w-4 h-4" />
-                <span>Pause Recording</span>
+                <span>Pause</span>
               </button>
 
               <button
                 type="button"
                 disabled={recordingState === 'IDLE' || recordingState === 'STOPPED'}
                 onClick={handleStopRecording}
-                className={`py-2.5 px-3 rounded-xl text-xs font-semibold flex flex-col items-center gap-1.5 border transition-all cursor-pointer ${
+                className={`py-2.5 px-2 rounded-xl text-xs font-semibold flex flex-col items-center justify-center gap-1.5 border transition-all cursor-pointer ${
                   recordingState === 'IDLE' || recordingState === 'STOPPED'
                     ? 'border-[#EAE8F3] text-[#B8B3CC] cursor-not-allowed'
                     : 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C] hover:bg-[#FEE2E2]'
                 }`}
               >
                 <Square className="w-4 h-4" />
-                <span>Stop Recording</span>
+                <span>Stop</span>
               </button>
             </div>
 
@@ -435,7 +435,7 @@ export const LiveMeetingRoom: React.FC = () => {
       <Modal
         open={finishModalOpen}
         onClose={() => setFinishModalOpen(false)}
-        title="Complete Meeting & Proceed to Transcript"
+        title="Complete Meeting & Save Transcript"
         subtitle="Save your session notes and transcript for review and AI task extraction."
         maxWidth="md"
       >
@@ -444,7 +444,7 @@ export const LiveMeetingRoom: React.FC = () => {
             <CheckCircle2 className="w-5 h-5 text-[#20C55E] shrink-0 mt-0.5" />
             <div className="text-sm text-[#15803D]">
               Session duration: <strong className="font-mono-num">{formatTimer(elapsedSeconds)}</strong>.
-              Ending this meeting marks it as Completed and opens the Transcript workspace.
+              Ending this meeting marks it as Completed and opens your saved transcript.
             </div>
           </div>
 
@@ -461,7 +461,7 @@ export const LiveMeetingRoom: React.FC = () => {
               onClick={handleConfirmEndMeeting}
               className="px-5 py-2.5 rounded-xl bg-[#4B19B8] hover:bg-[#5B25D1] text-white text-sm font-semibold shadow"
             >
-              Save &amp; Proceed to Transcript
+              Save &amp; View Transcript
             </button>
           </div>
         </div>

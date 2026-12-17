@@ -98,6 +98,7 @@ interface MeetFlowContextValue {
   ) => Promise<void>;
   updateMeeting: (meetingId: string, patch: Partial<Meeting>) => Promise<void>;
   cancelMeeting: (meetingId: string) => Promise<void>;
+  deleteMeetings: (meetingIds: string[], deleteAll?: boolean) => Promise<boolean>;
   startMeetingSession: (meetingId: string) => Promise<void>;
   completeMeetingSession: (
     meetingId: string,
@@ -109,6 +110,7 @@ interface MeetFlowContextValue {
 
   // Transcripts
   saveTranscript: (meetingId: string, content: string) => Promise<void>;
+  deleteTranscripts: (transcriptIds: string[], deleteAll?: boolean) => Promise<boolean>;
 
   // AI Analysis
   runAIAnalysis: (meetingId: string) => AIAnalysisReport | null;
@@ -428,6 +430,31 @@ export const MeetFlowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
+  const deleteMeetings = async (
+    meetingIds: string[],
+    deleteAll = false
+  ): Promise<boolean> => {
+    const res = await apiFetch('/api/meetings/delete', {
+      method: 'POST',
+      body: JSON.stringify({ ids: meetingIds, deleteAll }),
+    });
+    if (!res.ok) {
+      showToast(res.data?.error || 'Could not delete meeting(s).', 'error');
+      return false;
+    }
+    if (deleteAll || (selectedMeetingId && meetingIds.includes(selectedMeetingId))) {
+      setSelectedMeetingId(null);
+    }
+    await fetchWorkspace();
+    showToast(
+      deleteAll
+        ? 'All meetings deleted.'
+        : `${meetingIds.length} meeting${meetingIds.length === 1 ? '' : 's'} deleted.`,
+      'info'
+    );
+    return true;
+  };
+
   const startMeetingSession = async (meetingId: string) => {
     setSelectedMeetingId(meetingId);
     await apiFetch(`/api/meetings/${meetingId}`, {
@@ -452,7 +479,7 @@ export const MeetFlowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (res.ok) {
       await fetchWorkspace();
       setSelectedMeetingId(meetingId);
-      setActiveNav('transcripts');
+      setActiveNav('meetings');
       showToast('Meeting ended and transcript saved.');
     } else {
       showToast(res.data?.error || 'Could not save meeting transcript.', 'error');
@@ -470,6 +497,36 @@ export const MeetFlowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     } else {
       showToast(res.data?.error || 'Could not save transcript.', 'error');
     }
+  };
+
+  const deleteTranscripts = async (
+    transcriptIds: string[],
+    deleteAll = false
+  ): Promise<boolean> => {
+    const affectedMeetingIds = new Set(
+      state.transcripts
+        .filter((t) => transcriptIds.includes(t.id))
+        .map((t) => t.meetingId)
+    );
+    const res = await apiFetch('/api/transcripts/delete', {
+      method: 'POST',
+      body: JSON.stringify({ ids: transcriptIds, deleteAll }),
+    });
+    if (!res.ok) {
+      showToast(res.data?.error || 'Could not delete transcript(s).', 'error');
+      return false;
+    }
+    if (deleteAll || (selectedMeetingId && affectedMeetingIds.has(selectedMeetingId))) {
+      setSelectedMeetingId(null);
+    }
+    await fetchWorkspace();
+    showToast(
+      deleteAll
+        ? 'All transcripts deleted.'
+        : `${transcriptIds.length} transcript${transcriptIds.length === 1 ? '' : 's'} deleted.`,
+      'info'
+    );
+    return true;
   };
 
   const runAIAnalysis = (meetingId: string): AIAnalysisReport | null => {
@@ -801,9 +858,11 @@ export const MeetFlowProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         startInstantMeeting,
         updateMeeting,
         cancelMeeting,
+        deleteMeetings,
         startMeetingSession,
         completeMeetingSession,
         saveTranscript,
+        deleteTranscripts,
         runAIAnalysis,
         updateAIExtractedTask,
         removeAIExtractedTask,

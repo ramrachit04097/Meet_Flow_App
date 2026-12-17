@@ -104,22 +104,22 @@ export const SettingsProfilePage: React.FC<SettingsProfilePageProps> = ({
   };
 
   return (
-    <div className="space-y-5">
-      <div className="bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#21113F]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-[#21113F]">
             Profile &amp; Account Settings
           </h2>
-          <p className="text-sm text-[#6E6A85] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#6E6A85] mt-0.5">
             Manage personal details, security credentials, notification preferences, and workspace info.
           </p>
         </div>
 
-        <div className="flex gap-1.5 p-1 rounded-xl bg-[#F4F2FA]">
+        <div className="grid grid-cols-2 sm:flex w-full sm:w-auto gap-1.5 p-1 rounded-xl bg-[#F4F2FA]">
           <button
             type="button"
             onClick={() => setTab('profile')}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap ${
               tab === 'profile'
                 ? 'bg-[#4B19B8] text-white shadow-sm'
                 : 'text-[#6E6A85] hover:text-[#21113F]'
@@ -130,7 +130,7 @@ export const SettingsProfilePage: React.FC<SettingsProfilePageProps> = ({
           <button
             type="button"
             onClick={() => setTab('settings')}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap ${
               tab === 'settings'
                 ? 'bg-[#4B19B8] text-white shadow-sm'
                 : 'text-[#6E6A85] hover:text-[#21113F]'
@@ -142,8 +142,8 @@ export const SettingsProfilePage: React.FC<SettingsProfilePageProps> = ({
       </div>
 
       {tab === 'profile' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          <div className="lg:col-span-7 bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
             <h3 className="font-display text-base font-bold text-[#21113F] flex items-center gap-2 mb-5">
               <UserIcon className="w-4 h-4 text-[#4B19B8]" />
               <span>Personal Information</span>
@@ -267,7 +267,7 @@ export const SettingsProfilePage: React.FC<SettingsProfilePageProps> = ({
             </form>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-col justify-between">
             <div>
               <h3 className="font-display text-base font-bold text-[#21113F] flex items-center gap-2 mb-4">
                 <Building2 className="w-4 h-4 text-[#20C55E]" />
@@ -363,8 +363,8 @@ export const SettingsProfilePage: React.FC<SettingsProfilePageProps> = ({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-6 bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          <div className="lg:col-span-6 bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3]">
             <h3 className="font-display text-base font-bold text-[#21113F] flex items-center gap-2 mb-4">
               <Lock className="w-4 h-4 text-[#4B19B8]" />
               <span>Change Password</span>
@@ -430,7 +430,7 @@ export const SettingsProfilePage: React.FC<SettingsProfilePageProps> = ({
             </form>
           </div>
 
-          <div className="lg:col-span-6 bg-white rounded-[22px] p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-white rounded-[18px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 shadow-[0_12px_32px_rgba(17,8,45,0.16)] border border-[#EAE8F3] flex flex-col justify-between">
             <div>
               <h3 className="font-display text-base font-bold text-[#21113F] flex items-center gap-2 mb-4">
                 <ShieldCheck className="w-4 h-4 text-[#20C55E]" />
